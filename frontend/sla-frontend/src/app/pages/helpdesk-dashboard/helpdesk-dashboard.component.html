@@ -1,0 +1,87 @@
+<div class="app-shell">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar__brand">
+      <div class="brand__logo">
+        <img src="images/dxc-logo.png" alt="DXC"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="logo-fallback" style="display:none">DXC</div>
+      </div>
+      <div class="brand__text">
+        <span class="brand__name">HelpDesk System</span>
+        <span class="brand__sub">Gestion des Tickets</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <p class="nav__label">NAVIGATION</p>
+    <nav class="sidebar__nav">
+
+      <a class="nav-item" routerLink="/helpdesk/dashboard"
+         routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+        <i class="fas fa-th-large"></i>
+        <span>Vue d'ensemble</span>
+      </a>
+
+      <a class="nav-item" routerLink="/helpdesk/tickets" routerLinkActive="active">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Gérer Tickets</span>
+      </a>
+
+      <a class="nav-item" routerLink="/helpdesk/assign" routerLinkActive="active">
+        <i class="fas fa-user-plus"></i>
+        <span>Affecter Ticket</span>
+      </a>
+
+    </nav>
+
+    <!-- Switch views -->
+    <div class="sidebar__switches">
+      <a class="switch-btn" routerLink="/admin">Switch to Admin View</a>
+      <a class="switch-btn" routerLink="/agent/dashboard">Switch to Agent View</a>
+      <a class="switch-btn" routerLink="/client/dashboard">Switch to Client View</a>
+    </div>
+
+    <!-- Help -->
+    <div class="sidebar__help">
+      <p class="help__title">Besoin d'aide?</p>
+      <p class="help__sub">Consultez la documentation</p>
+      <a class="help__link">Documentation</a>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar__search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Rechercher tickets, utilisateurs, ou SLA..."/>
+      </div>
+      <div class="topbar__right">
+        <button class="icon-btn">
+          <i class="fas fa-bell"></i>
+          <span class="icon-btn__dot"></span>
+        </button>
+        <button class="icon-btn">
+          <i class="fas fa-cog"></i>
+        </button>
+        <div class="user-chip">
+          <img src="https://i.pravatar.cc/100?img=12" alt="manager" class="user-chip__avatar"/>
+          <div>
+            <span class="user-chip__name">HelpDesk Manager</span>
+            <span class="user-chip__email">manager&#64;dxc.com</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <router-outlet></router-outlet>
+
+  </div>
+</div>

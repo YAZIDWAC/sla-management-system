@@ -1,0 +1,142 @@
+<div class="agent-home">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>Mon Tableau de bord</h1>
+    <p>Bonjour, Sarah — vous avez <strong>2 dépassements SLA</strong> qui nécessitent une attention immédiate.</p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let s of stats">
+      <div class="kpi-card__top">
+        <div class="kpi-icon" [ngClass]="'kpi-icon--' + s.color">
+          <i [class]="s.icon"></i>
+        </div>
+        <span class="kpi-dot" *ngIf="s.dot"></span>
+      </div>
+      <div class="kpi-value">{{ s.value }}</div>
+      <div class="kpi-label">{{ s.label }}</div>
+      <div class="kpi-sub">{{ s.sub }}</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="charts-row">
+
+    <!-- Bar Chart -->
+    <div class="chart-panel">
+      <div class="chart-panel__header">
+        <h3>Activité Hebdomadaire des Tickets</h3>
+        <span class="chart-date">15 – 21 mai 2026</span>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-chart__y">
+          <span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+        </div>
+        <div class="bar-chart__bars">
+          <div class="bar-group" *ngFor="let d of barData">
+            <div class="bar-pair">
+              <div class="bar bar--received" [style.height.%]="(d.received / maxBar) * 100"></div>
+              <div class="bar bar--resolved"  [style.height.%]="(d.resolved  / maxBar) * 100"></div>
+            </div>
+            <span class="bar-label">{{ d.day }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot legend-dot--received"></span> Reçus</span>
+        <span class="legend-item"><span class="legend-dot legend-dot--resolved"></span> Résolus</span>
+      </div>
+    </div>
+
+    <!-- Line Chart -->
+    <div class="chart-panel">
+      <div class="chart-panel__header">
+        <h3>Tendance de Conformité SLA</h3>
+        <span class="chart-date">4 dernières semaines</span>
+      </div>
+      <div class="line-chart">
+        <div class="line-chart__y">
+          <span>100</span><span>86</span><span>78</span><span>70</span>
+        </div>
+        <div class="line-chart__area">
+          <svg width="100%" height="140" viewBox="0 0 400 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="slaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,20 133,45 266,35 400,40 400,120 0,120"
+              fill="url(#slaGrad)"/>
+            <polyline points="0,20 133,45 266,35 400,40"
+              fill="none" stroke="#3b82f6" stroke-width="2.5"
+              stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="0"   cy="20" r="4" fill="#3b82f6"/>
+            <circle cx="133" cy="45" r="4" fill="#3b82f6"/>
+            <circle cx="266" cy="35" r="4" fill="#3b82f6"/>
+            <circle cx="400" cy="40" r="4" fill="#3b82f6"/>
+          </svg>
+          <div class="line-chart__xlabels">
+            <span>Sem. 18</span><span>Sem. 19</span><span>Sem. 20</span><span>Sem. 21</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="bottom-row">
+
+    <!-- Urgent Tickets -->
+    <div class="urgent-panel">
+      <div class="urgent-panel__header">
+        <div>
+          <h3>Urgent — Nécessite Attention</h3>
+          <p>Tickets approchant ou dépassant le seuil SLA</p>
+        </div>
+        <span class="breached-badge">2 Dépassés</span>
+      </div>
+
+      <div class="urgent-ticket" *ngFor="let t of urgentTickets">
+        <div class="urgent-ticket__header">
+          <div class="urgent-ticket__meta">
+            <span class="ticket-id">{{ t.id }}</span>
+            <span class="priority-badge" [ngClass]="'priority--' + t.priorityClass">{{ t.priority }}</span>
+          </div>
+          <div class="urgent-ticket__right">
+            <span class="sla-badge" [ngClass]="'sla-badge--' + t.slaClass">{{ t.slaStatus }}</span>
+            <span class="elapsed"><i class="fa-regular fa-clock"></i> {{ t.elapsed }}</span>
+          </div>
+        </div>
+        <div class="urgent-ticket__title">{{ t.title }}</div>
+        <div class="urgent-ticket__client">{{ t.client }}</div>
+        <div class="sla-progress">
+          <div class="sla-progress__header">
+            <span>Progression SLA</span>
+            <span [ngClass]="getSlaColor(t.slaPct)">{{ t.slaPct }}%</span>
+          </div>
+          <div class="sla-bar">
+            <div class="sla-bar__fill" [ngClass]="getSlaFill(t.slaPct)" [style.width.%]="t.slaPct"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="activity-panel">
+      <h3>Activité Récente</h3>
+      <div class="activity-item" *ngFor="let a of activities">
+        <span class="activity-tag" [ngClass]="'activity-tag--' + a.typeClass">{{ a.type }}</span>
+        <div class="activity-info">
+          <span class="activity-text">{{ a.text }}</span>
+          <span class="activity-time">{{ a.time }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

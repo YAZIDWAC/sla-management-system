@@ -1,0 +1,75 @@
+<div class="assign-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>Affecter un Ticket</h1>
+    <p>Sélectionnez un ticket non affecté et assignez-le à un agent</p>
+  </div>
+
+  <!-- SUCCESS MSG -->
+  <div class="success-banner" *ngIf="successMsg">
+    <i class="fas fa-check-circle"></i> {{ successMsg }}
+  </div>
+
+  <div class="assign-grid">
+
+    <!-- LEFT: Tickets non affectés -->
+    <div class="panel">
+      <div class="panel__header">
+        <h3>Tickets Non Affectés</h3>
+        <span class="count-badge">{{ unassignedTickets.length }}</span>
+      </div>
+
+      <div *ngIf="unassignedTickets.length === 0" class="empty-state">
+        <i class="fas fa-check-double"></i>
+        <p>Tous les tickets sont affectés</p>
+      </div>
+
+      <div class="ticket-item"
+           *ngFor="let t of unassignedTickets"
+           [class.selected]="selectedTicketId === t.id"
+           (click)="selectTicket(t.id)">
+        <div class="ticket-item__top">
+          <span class="ticket-id">#{{ t.id }}</span>
+          <span class="badge" [ngClass]="getPriorityClass(t.priority)">{{ t.priority }}</span>
+        </div>
+        <div class="ticket-item__title">{{ t.title }}</div>
+        <div class="ticket-item__sla">
+          <span class="sla-label">SLA :</span>
+          <div class="sla-bar">
+            <div class="sla-bar__fill" [ngClass]="getSlaFill(t.slaPct)" [style.width.%]="t.slaPct"></div>
+          </div>
+          <span class="sla-pct">{{ t.slaPct }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Agents + Assign button -->
+    <div class="panel">
+      <div class="panel__header">
+        <h3>Choisir un Agent</h3>
+      </div>
+
+      <div class="agent-item"
+           *ngFor="let a of agents"
+           [class.selected]="selectedAgentId === a.id"
+           (click)="selectedAgentId = a.id">
+        <img [src]="a.img" [alt]="a.name" class="agent-avatar"/>
+        <div class="agent-info">
+          <span class="agent-name">{{ a.name }}</span>
+          <span class="agent-role">{{ a.role }} · {{ a.active }} tickets actifs</span>
+        </div>
+        <i class="fas fa-check check-icon" *ngIf="selectedAgentId === a.id"></i>
+      </div>
+
+      <button class="btn-assign"
+              [disabled]="!selectedTicketId || !selectedAgentId"
+              (click)="assign()">
+        <i class="fas fa-user-check"></i>
+        Affecter le Ticket
+      </button>
+    </div>
+
+  </div>
+
+</div>

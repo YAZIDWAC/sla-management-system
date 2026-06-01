@@ -1,0 +1,85 @@
+<div class="hd-home">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>Vue d'ensemble HelpDesk</h1>
+    <p>Tableau de bord de gestion des tickets et SLA</p>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let s of stats">
+      <div class="stat-card__left">
+        <span class="stat-label">{{ s.label }}</span>
+        <div class="stat-value">{{ s.value }}</div>
+        <p class="stat-sub green-text">{{ s.sub }}</p>
+      </div>
+      <div class="stat-icon" [ngClass]="'stat-icon--' + s.color">
+        <i [class]="s.icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-row">
+
+    <!-- Pie Chart -->
+    <div class="chart-panel">
+      <h3>Répartition des Tickets</h3>
+      <div class="pie-area">
+        <svg viewBox="0 0 180 180" width="180" height="180">
+          <path *ngFor="let seg of pieSegments"
+                [attr.d]="seg.d"
+                [attr.fill]="seg.color"
+                stroke="#fff" stroke-width="2"/>
+        </svg>
+        <div class="pie-labels">
+          <span *ngFor="let seg of pieSegments" class="pie-label" [style.color]="seg.color">
+            {{ seg.label }}: {{ seg.value }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Chart -->
+    <div class="chart-panel">
+      <h3>Tendance des Tickets (7 jours)</h3>
+      <div class="line-chart">
+        <div class="line-chart__y">
+          <span *ngFor="let v of yLabels">{{ v }}</span>
+        </div>
+        <div class="line-chart__area">
+          <svg width="100%" height="160" viewBox="0 0 460 120" preserveAspectRatio="none">
+            <!-- Créés line -->
+            <polyline [attr.points]="createdPoints"
+              fill="none" stroke="#22C55E" stroke-width="2.5"
+              stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Résolus line -->
+            <polyline [attr.points]="resolvedPoints"
+              fill="none" stroke="#4A90E2" stroke-width="2"
+              stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+            <!-- dots for créés -->
+            <circle *ngFor="let v of created; let i = index"
+              [attr.cx]="(i / (created.length - 1)) * 460"
+              [attr.cy]="120 - (v / maxVal) * 120"
+              r="4" fill="#22C55E" stroke="#fff" stroke-width="2"/>
+            <!-- dots for résolus -->
+            <circle *ngFor="let v of resolved; let i = index"
+              [attr.cx]="(i / (resolved.length - 1)) * 460"
+              [attr.cy]="120 - (v / maxVal) * 120"
+              r="3.5" fill="#4A90E2" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <div class="line-chart__xlabels">
+            <span *ngFor="let d of chartDays">{{ d }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#22C55E"></span> Créés</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#4A90E2"></span> Résolus</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>

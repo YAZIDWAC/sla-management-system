@@ -1,0 +1,111 @@
+<div class="manage-tickets">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>Gestion des Tickets</h1>
+      <p>Ajouter, modifier et supprimer des tickets</p>
+    </div>
+    <button class="btn-add"><i class="fas fa-plus"></i> Ajouter un Ticket</button>
+  </div>
+
+  <!-- MINI STATS -->
+  <div class="mini-stats">
+    <div class="mini-stat">
+      <span class="mini-stat__label">Total Tickets</span>
+      <span class="mini-stat__value">{{ totalCount }}</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat__label">Ouverts</span>
+      <span class="mini-stat__value">{{ openCount }}</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat__label">En cours</span>
+      <span class="mini-stat__value">{{ inProgressCount }}</span>
+    </div>
+    <div class="mini-stat">
+      <span class="mini-stat__label">Non affectés</span>
+      <span class="mini-stat__value">{{ unassignedCount }}</span>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" [(ngModel)]="searchText" placeholder="Rechercher..."/>
+    </div>
+    <div class="filter-group">
+      <button class="filter-pill"
+              *ngFor="let p of priorities"
+              [class.active]="activePriority === p"
+              (click)="activePriority = p">
+        {{ p }}
+      </button>
+    </div>
+    <div class="filter-group">
+      <button class="filter-pill"
+              *ngFor="let s of statuses"
+              [class.active]="activeStatus === s"
+              (click)="activeStatus = s">
+        {{ s }}
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>TICKET</th>
+          <th>PRIORITÉ</th>
+          <th>STATUT</th>
+          <th>ASSIGNÉ À</th>
+          <th>SLA</th>
+          <th>CRÉÉ LE</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filtered">
+          <td class="ticket-cell">
+            <span class="ticket-id">#{{ t.id }}</span>
+            <span class="ticket-title">{{ t.title }}</span>
+            <span class="ticket-cat">{{ t.category }}</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getPriorityClass(t.priority)">{{ t.priority }}</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getStatusClass(t.status)">{{ t.status }}</span>
+          </td>
+          <td class="assignee-cell">
+            <ng-container *ngIf="t.assignee; else noAssignee">
+              <img [src]="t.assigneeImg" [alt]="t.assignee" class="assignee-avatar"/>
+              <span>{{ t.assignee }}</span>
+            </ng-container>
+            <ng-template #noAssignee>
+              <span class="no-assignee">Non affecté</span>
+            </ng-template>
+          </td>
+          <td class="sla-cell">
+            <div class="sla-bar">
+              <div class="sla-bar__fill" [ngClass]="getSlaFill(t.slaPct)" [style.width.%]="t.slaPct"></div>
+            </div>
+            <span class="sla-pct" [ngClass]="getSlaColor(t.slaPct)">{{ t.slaPct }}%</span>
+          </td>
+          <td class="date-cell">{{ t.createdAt }}</td>
+          <td class="actions-cell">
+            <button class="action-btn" title="Modifier"><i class="fas fa-pen"></i></button>
+            <button class="action-btn action-btn--red" title="Supprimer"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0">
+          <td colspan="7" class="empty-row">Aucun ticket trouvé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

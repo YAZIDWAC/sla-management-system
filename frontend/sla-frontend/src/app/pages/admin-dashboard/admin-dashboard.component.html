@@ -1,0 +1,183 @@
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <app-sidebar (pageChange)="showPage($event)"></app-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <div class="dashboard-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Rechercher tickets, utilisateurs ou violations SLA...">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="icon-box">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-dot"></span>
+        </div>
+        <div class="icon-box">
+          <i class="fa-solid fa-gear"></i>
+        </div>
+        <div class="profile-section">
+          <div class="profile-box">
+            <img src="https://i.pravatar.cc/100" alt="profile">
+          </div>
+          <div class="profile-info">
+            <span class="profile-name">Utilisateur Admin</span>
+            <span class="profile-role">Administrateur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div *ngIf="currentPage === 'dashboard'" class="page-content-wrap">
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>Vue d'ensemble</h1>
+          <p>Suivez vos performances SLA et vos métriques de tickets</p>
+        </div>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="stats-grid">
+        <div class="stats-card">
+          <div>
+            <span>Total Tickets</span>
+            <h2>1,247</h2>
+            <p class="green-text">+12% depuis la semaine dernière</p>
+          </div>
+          <div class="card-icon blue"><i class="fa-solid fa-ticket"></i></div>
+        </div>
+        <div class="stats-card">
+          <div>
+            <span>Utilisateurs Actifs</span>
+            <h2>342</h2>
+            <p class="green-text">+8% depuis la semaine dernière</p>
+          </div>
+          <div class="card-icon green"><i class="fa-solid fa-users"></i></div>
+        </div>
+        <div class="stats-card">
+          <div>
+            <span>Violations SLA</span>
+            <h2>23</h2>
+            <p class="red-text">+5 depuis hier</p>
+          </div>
+          <div class="card-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        </div>
+        <div class="stats-card">
+          <div>
+            <span>Temps Moyen de Résolution</span>
+            <h2>4.2h</h2>
+            <p class="green-text">-15% plus rapide</p>
+          </div>
+          <div class="card-icon orange"><i class="fa-regular fa-clock"></i></div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-row">
+
+        <!-- Bar Chart -->
+        <div class="chart-panel">
+          <h3 class="chart-title">Volume de Tickets (7 derniers jours)</h3>
+          <div class="bar-chart">
+            <div class="bar-chart__y">
+              <span>80</span><span>60</span><span>40</span><span>20</span><span>0</span>
+            </div>
+            <div class="bar-chart__bars">
+              <div class="bar-col" *ngFor="let d of barData">
+                <div class="bar-col__bar" [style.height.%]="(d.value / 80) * 100"></div>
+                <span class="bar-col__label">{{ d.day }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Line Chart -->
+        <div class="chart-panel">
+          <h3 class="chart-title">Tendance de Conformité SLA</h3>
+          <div class="line-chart">
+            <div class="line-chart__y">
+              <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+            </div>
+            <div class="line-chart__area">
+              <svg width="100%" height="160" viewBox="0 0 400 160" preserveAspectRatio="none">
+                <polyline
+                  points="0,6 133,22 266,14 400,26"
+                  fill="none" stroke="#4f8ef7" stroke-width="2.5"
+                  stroke-linejoin="round" stroke-linecap="round"/>
+                <circle cx="0"   cy="6"  r="5" fill="#4f8ef7"/>
+                <circle cx="133" cy="22" r="5" fill="#4f8ef7"/>
+                <circle cx="266" cy="14" r="5" fill="#4f8ef7"/>
+                <circle cx="400" cy="26" r="5" fill="#4f8ef7"/>
+              </svg>
+              <div class="line-chart__xlabels">
+                <span>Sem. 1</span><span>Sem. 2</span><span>Sem. 3</span><span>Sem. 4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM PANELS -->
+      <div class="panels-row">
+
+        <!-- Recent SLA Violations -->
+        <div class="panel">
+          <div class="panel__header">
+            <h3>Violations SLA Récentes</h3>
+            <a class="view-all">Voir tout</a>
+          </div>
+          <div class="violation-item" *ngFor="let v of violations">
+            <div class="violation-dot" [ngClass]="'dot--' + v.priority"></div>
+            <div class="violation-info">
+              <span class="violation-id">{{ v.label }}</span>
+              <span class="violation-time">{{ v.time }}</span>
+            </div>
+            <span class="badge-priority" [ngClass]="'bp--' + v.priority">{{ getPriorityFr(v.priority) }}</span>
+          </div>
+        </div>
+
+        <!-- Active Critical Tickets -->
+        <div class="panel">
+          <div class="panel__header">
+            <h3>Tickets Critiques Actifs</h3>
+            <a class="view-all">Voir tout</a>
+          </div>
+          <div class="critical-item" *ngFor="let t of criticalTickets">
+            <div class="critical-item__header">
+              <span class="critical-id">{{ t.label }}</span>
+              <span class="badge-priority" [ngClass]="'bp--' + t.priority">{{ getPriorityFr(t.priority) }}</span>
+            </div>
+            <p class="critical-assigned">Assigné à {{ t.assignee }}</p>
+            <div class="sla-progress">
+              <div class="sla-progress__header">
+                <span>Progression SLA</span>
+                <span [ngClass]="getSlaColor(t.slaPct)">{{ t.slaPct }}%</span>
+              </div>
+              <div class="sla-bar">
+                <div class="sla-bar__fill" [ngClass]="getSlaFill(t.slaPct)" [style.width.%]="t.slaPct"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- USERS PAGE -->
+    <div *ngIf="currentPage === 'users'">
+      <app-users></app-users>
+    </div>
+
+  </div>
+</div>

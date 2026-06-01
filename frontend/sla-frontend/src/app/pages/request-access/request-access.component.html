@@ -1,0 +1,51 @@
+<div class="request-page">
+
+  <div class="request-card">
+
+    <h1>Demande d'accès</h1>
+
+    <p>
+      Soumettez votre demande pour accéder à la plateforme SLA
+    </p>
+
+    <input
+      type="text"
+      placeholder="Prénom"
+      [(ngModel)]="nom"
+    >
+
+    <input
+      type="text"
+      placeholder="Nom"
+      [(ngModel)]="prenom"
+    >
+
+    <input
+      type="email"
+      placeholder="Adresse e-mail"
+      [(ngModel)]="email"
+    >
+
+    <select [(ngModel)]="role">
+
+      <option value="CLIENT">
+        Client
+      </option>
+
+      <option value="AGENT">
+        Agent
+      </option>
+
+      <option value="HELP_DESK">
+        Help Desk
+      </option>
+
+    </select>
+
+    <button (click)="requestAccess()">
+      Envoyer la demande
+    </button>
+
+  </div>
+
+</div>

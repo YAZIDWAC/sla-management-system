@@ -1,0 +1,42 @@
+<div class="sidebar">
+
+  <!-- LOGO -->
+  <div class="logo-section">
+    <img src="images/dxc-logo.png" alt="DXC Logo">
+    <div class="logo-text">
+      <h2>SLA Management</h2>
+      <p>Admin Dashboard</p>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu">
+
+    <div class="menu-item" [class.active]="activePage === 'dashboard'" (click)="navigate('dashboard')">
+      <i class="fa-solid fa-table-columns"></i>
+      <span>Tableau de bord</span>
+    </div>
+
+    <div class="menu-item" [class.active]="activePage === 'tickets'">
+      <i class="fa-solid fa-ticket"></i>
+      <span>Tickets</span>
+    </div>
+
+    <div class="menu-item" [class.active]="activePage === 'sla'">
+      <i class="fa-regular fa-clock"></i>
+      <span>SLA Monitor</span>
+    </div>
+
+    <div class="menu-item" [class.active]="activePage === 'users'" (click)="navigate('users')">
+      <i class="fa-solid fa-users"></i>
+      <span>Utilisateurs</span>
+    </div>
+
+    <div class="menu-item" [class.active]="activePage === 'violations'">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>Violations</span>
+    </div>
+
+  </div>
+
+</div>

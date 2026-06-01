@@ -1,0 +1,123 @@
+<!-- agent-dashboard.component.html -->
+<!-- Layout principal : sidebar + topbar + <router-outlet> -->
+
+<div class="app-shell">
+
+  <!-- ══════════════════ SIDEBAR ══════════════════ -->
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar__brand">
+      <div class="brand__logo">
+        <img src="images/dxc-logo.png" alt="DXC"
+             onerror="this.style.display='none';
+                      this.nextElementSibling.style.display='flex'"/>
+        <div class="logo-fallback" style="display:none">DXC</div>
+      </div>
+      <div class="brand__text">
+        <span class="brand__name">SLA Management</span>
+        <span class="brand__sub">Portail Agent</span>
+      </div>
+    </div>
+
+    <!-- Nav label -->
+    <p class="nav__label">NAVIGATION</p>
+
+
+    <!-- Navigation -->
+    <nav class="sidebar__nav">
+
+      <a class="nav-item"
+         routerLink="/agent/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}">
+        <i class="fas fa-th-large"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/agent/tickets"
+         routerLinkActive="active">
+        <i class="fas fa-ticket-alt"></i>
+        <span>Mes Tickets</span>
+        <em class="nav-badge">3</em>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/agent/sla"
+         routerLinkActive="active">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>Moniteur SLA</span>
+        <em class="nav-badge nav-badge--red">2</em>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/agent/chat"
+         routerLinkActive="active">
+        <i class="fas fa-comment-dots"></i>
+        <span>Messagerie</span>
+        <em class="nav-badge nav-badge--blue">3</em>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/agent/performance"
+         routerLinkActive="active">
+        <i class="fas fa-chart-bar"></i>
+        <span>Performance</span>
+
+      </a>
+
+    </nav>
+
+    <!-- User card -->
+    <div class="sidebar__user">
+      <div class="user-row">
+        <div class="user-avatar">SC</div>
+        <div class="user-info">
+          <span class="user-name">Sarah Chen</span>
+          <span class="user-role">AGENT</span>
+        </div>
+      </div>
+      <div class="user-status">
+        <span class="status-dot"></span>
+        <span>En ligne · Disponible</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════ MAIN ══════════════════════ -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar__search">
+        <i class="fas fa-search"></i>
+        <input type="text"
+               placeholder="Rechercher tickets, clients, alertes SLA..."/>
+      </div>
+      <div class="topbar__right">
+        <button class="icon-btn">
+          <i class="fas fa-bell"></i>
+          <span class="icon-btn__badge">3</span>
+        </button>
+        <button class="icon-btn">
+          <i class="fas fa-cog"></i>
+        </button>
+        <div class="user-chip">
+          <div class="user-chip__avatar">SC</div>
+          <div>
+            <span class="user-chip__name">Sarah Chen</span>
+            <span class="user-chip__role">AGENT</span>
+          </div>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ✅ Les pages s'affichent ici via le routing -->
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>

@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:host { display: block; font-family: 'Inter', sans-serif; }
+
+.assign-page { padding: 28px 32px 40px; background: #f4f7fb; min-height: 100%; }
+
+.page-header {
+  margin-bottom: 20px;
+  h1 { font-size: 26px; font-weight: 800; color: #111827; margin: 0 0 4px; }
+  p  { font-size: 13.5px; color: #6b7280; margin: 0; }
+}
+
+.success-banner {
+  display: flex; align-items: center; gap: 10px;
+  background: #f0fdf4; border: 1px solid #bbf7d0; color: #16a34a;
+  font-size: 13.5px; font-weight: 600;
+  padding: 12px 18px; border-radius: 10px; margin-bottom: 16px;
+  i { font-size: 16px; }
+}
+
+.assign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.panel__header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  h3 { font-size: 14px; font-weight: 700; color: #111827; margin: 0; }
+}
+
+.count-badge {
+  background: #eff6ff; color: #4a90e2;
+  font-size: 12px; font-weight: 700;
+  padding: 2px 9px; border-radius: 99px;
+}
+
+/* Ticket items */
+.ticket-item {
+  padding: 14px;
+  border: 1.5px solid #e5eaf2;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .15s;
+
+  &:last-child { margin-bottom: 0; }
+  &:hover { border-color: #4a90e2; background: #fafbff; }
+  &.selected { border-color: #4a90e2; background: #eff6ff; }
+}
+
+.ticket-item__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.ticket-id { font-size: 12px; font-weight: 700; color: #6b7280; }
+.ticket-item__title { font-size: 13.5px; font-weight: 600; color: #111827; margin-bottom: 10px; }
+.ticket-item__sla { display: flex; align-items: center; gap: 8px; }
+.sla-label { font-size: 11.5px; color: #9ca3af; }
+.sla-bar { flex: 1; height: 6px; background: #e5eaf2; border-radius: 99px; overflow: hidden; }
+.sla-bar__fill { height: 100%; border-radius: 99px; }
+.fill--green  { background: #22c55e; }
+.fill--orange { background: #f97316; }
+.fill--red    { background: #ef4444; }
+.sla-pct { font-size: 12px; font-weight: 600; color: #6b7280; }
+
+/* Badge */
+.badge {
+  padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+}
+.pri--critical { background: #fee2e2; color: #dc2626; }
+.pri--high     { background: #ffedd5; color: #c2410c; }
+.pri--medium   { background: #fef9c3; color: #854d0e; }
+.pri--low      { background: #f0fdf4; color: #16a34a; }
+
+/* Agent items */
+.agent-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  border: 1.5px solid #e5eaf2;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .15s;
+
+  &:hover { border-color: #4a90e2; background: #fafbff; }
+  &.selected { border-color: #4a90e2; background: #eff6ff; }
+}
+
+.agent-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.agent-info { flex: 1; }
+.agent-name { display: block; font-size: 13.5px; font-weight: 600; color: #111827; }
+.agent-role { display: block; font-size: 12px; color: #9ca3af; }
+
+.check-icon { color: #4a90e2; font-size: 14px; }
+
+.btn-assign {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 12px;
+  margin-top: 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+
+  &:hover:not(:disabled) { background: #2d72c4; }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+}
+
+.empty-state {
+  text-align: center; padding: 32px 0;
+  i { font-size: 32px; color: #22c55e; margin-bottom: 10px; display: block; }
+  p { font-size: 13.5px; color: #9ca3af; margin: 0; }
+}
+
+@media (max-width: 900px) {
+  .assign-grid { grid-template-columns: 1fr; }
+}

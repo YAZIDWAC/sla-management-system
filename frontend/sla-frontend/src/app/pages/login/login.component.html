@@ -1,0 +1,161 @@
+<div class="login-page">
+
+  <!-- LEFT SIDE -->
+  <div class="left-section">
+
+    <!-- LOGO -->
+    <div class="brand">
+      <img src="/images/dxc-logo.png" alt="DXC Logo">
+    </div>
+
+    <!-- TITLE -->
+    <div class="title-block">
+      <h1>Gestion des Tickets</h1>
+
+      <p>
+        Gérez vos tickets efficacement avec notre
+        puissante plateforme SLA
+      </p>
+    </div>
+
+    <!-- FEATURES -->
+
+    <div class="feature">
+      <div class="icon blue">
+        <i class="bi bi-lightning-charge-fill"></i>
+      </div>
+
+      <div>
+        <h3>Ultra Rapide</h3>
+
+        <p>
+          Flux de travail optimisé avec des
+          temps de chargement ultra-rapides
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="icon orange">
+        <i class="bi bi-shield-check"></i>
+      </div>
+
+      <div>
+        <h3>Sécurisé & Fiable</h3>
+
+        <p>
+          Sécurité de niveau entreprise pour
+          votre plateforme
+        </p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="icon cyan">
+        <i class="bi bi-bar-chart-fill"></i>
+      </div>
+
+      <div>
+        <h3>Analytique Avancée</h3>
+
+        <p>
+          Suivez les performances avec des
+          informations en temps réel
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right-section">
+
+    <div class="login-card">
+
+      <h1>Bienvenue</h1>
+
+      <p class="subtitle">
+        Connectez-vous à votre compte pour continuer
+      </p>
+
+      <!-- EMAIL -->
+
+      <div class="input-group">
+
+        <label>Adresse e-mail</label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-envelope"></i>
+
+          <input
+            type="email"
+            placeholder="you@example.com"
+            [(ngModel)]="email"
+          >
+
+        </div>
+
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="input-group">
+
+        <label>Mot de passe</label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-lock"></i>
+
+          <input
+            type="password"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+          >
+          <i class="bi bi-eye"></i>
+
+        </div>
+
+      </div>
+
+      <!-- OPTIONS -->
+
+      <div class="options">
+
+        <label class="remember">
+
+          <input type="checkbox">
+
+          <span>Se souvenir de moi</span>
+
+        </label>
+
+        <a href="#">Mot de passe oublié ?</a>
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <button (click)="onLogin()">
+        Se connecter
+
+        <i class="bi bi-arrow-right"></i>
+
+      </button>
+
+      <!-- SIGNUP -->
+
+      <div class="signup-link">
+
+        Pas encore de compte ?
+
+        <a routerLink="/request-access">S'inscrire</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

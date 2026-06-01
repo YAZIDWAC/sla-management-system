@@ -1,0 +1,81 @@
+<div class="create-user-container">
+
+  <div class="form-card">
+
+    <h1>Create User</h1>
+
+    <div class="input-group">
+
+      <label>Nom</label>
+
+      <input
+        type="text"
+        [(ngModel)]="nom"
+        placeholder="Enter nom"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Prénom</label>
+
+      <input
+        type="text"
+        [(ngModel)]="prenom"
+        placeholder="Enter prénom"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Enter email"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+      >
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Role</label>
+
+      <select [(ngModel)]="role">
+
+        <option value="ADMIN">ADMIN</option>
+
+        <option value="HELP_DESK">HELP_DESK</option>
+
+        <option value="AGENT">AGENT</option>
+
+        <option value="CLIENT">CLIENT</option>
+
+      </select>
+
+    </div>
+
+    <button (click)="createUser()">
+
+      Create User
+
+    </button>
+
+  </div>
+
+</div>

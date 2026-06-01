@@ -1,0 +1,229 @@
+<!-- client-dashboard.component.html -->
+<div class="client-dashboard">
+
+  <!-- ── TOPBAR ─────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="brand__logo">
+        <img src="/images/dxc-logo.png  " alt="DXC" class="logo-img">
+        <div class="logo-fallback" style="display:none">
+          <span class="logo-dxc">DXC</span>
+        </div>
+      </div>
+      <span class="brand__name">Gestion des Tickets</span>
+    </div>
+
+    <div class="topbar__search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Rechercher par ID ou titre de ticket..."
+             [(ngModel)]="searchQuery" (input)="applyFilters()"/>
+    </div>
+
+    <div class="topbar__actions">
+      <button class="notif-btn" (click)="showNotif = !showNotif">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot" *ngIf="unreadCount > 0"></span>
+      </button>
+
+      <div class="user-chip">
+        <div class="user-chip__avatar">
+          <img [src]="currentUser.avatar" [alt]="currentUser.name"
+               onerror="this.style.display='none'"/>
+          <span *ngIf="!currentUser.avatar">{{getInitials(currentUser.name)}}</span>
+        </div>
+        <div class="user-chip__info">
+          <span class="user-chip__name">{{currentUser.name}}</span>
+          <span class="user-chip__role">{{currentUser.role}}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── BODY ───────────────────────────────────────── -->
+  <div class="dashboard-body">
+
+    <!-- FILTERS BAR -->
+    <div class="filters-bar">
+      <div class="filters-bar__left">
+        <button class="filter-icon-btn">
+          <i class="fas fa-filter"></i>
+        </button>
+
+        <!-- Status filters -->
+        <div class="filter-group">
+          <button class="filter-pill"
+                  [class.active]="activeStatus === s.value"
+                  *ngFor="let s of statusFilters"
+                  (click)="setStatus(s.value)">
+            {{s.label}}
+          </button>
+        </div>
+
+        <div class="filter-separator"></div>
+
+        <!-- Priority filters -->
+        <div class="filter-group">
+          <button class="filter-pill filter-pill--priority"
+                  [class.active]="activePriority === p.value"
+                  [class.active-priority]="activePriority === p.value && p.value !== 'ALL'"
+                  *ngFor="let p of priorityFilters"
+                  (click)="setPriority(p.value)">
+            {{p.label}}
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-bar__right">
+        <button class="date-btn">
+          <i class="fas fa-calendar-alt"></i>
+          30 derniers jours
+          <i class="fas fa-chevron-down"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="page-header__left">
+        <h1 class="page-header__title">Tous les Tickets</h1>
+        <span class="page-header__sub">{{filteredTickets.length}} tickets actifs</span>
+      </div>
+      <button class="btn-new-ticket" (click)="openCreateModal()">
+        <i class="fas fa-plus"></i>
+        Nouveau Ticket
+      </button>
+    </div>
+
+    <!-- TICKETS GRID -->
+    <div class="tickets-grid" *ngIf="filteredTickets.length > 0">
+      <div class="ticket-card"
+           *ngFor="let ticket of filteredTickets; let i = index"
+           [style.animation-delay]="(i * 60) + 'ms'"
+           (click)="openTicket(ticket)">
+
+        <!-- Card header -->
+        <div class="ticket-card__header">
+          <div class="ticket-card__meta">
+            <span class="ticket-card__id">#{{ticket.id}}</span>
+            <span class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+              <i class="fas" [ngClass]="getStatusIcon(ticket.status)"></i>
+              {{ticket.status}}
+            </span>
+            <span class="priority-badge" [ngClass]="getPriorityClass(ticket.priority)">
+              <i class="fa-solid fa-circle"></i>
+              {{ticket.priority}}
+            </span>
+          </div>
+          <div class="ticket-card__avatar">
+            <img [src]="ticket.assigneeAvatar" [alt]="ticket.assignee"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+            <div class="avatar-fallback" style="display:none">
+              {{getInitials(ticket.assignee)}}
+            </div>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="ticket-card__title">{{ticket.title}}</div>
+
+        <!-- Date -->
+        <div class="ticket-card__date">
+          <i class="fas fa-clock"></i>
+          {{ticket.createdAt | date:'MMM d, yyyy - h:mm a'}}
+        </div>
+
+        <!-- SLA Bar -->
+        <div class="ticket-card__sla">
+          <div class="sla-row">
+            <span class="sla-label">Conformité SLA</span>
+            <span class="sla-value" [ngClass]="getSlaClass(ticket.slaPercent)">
+              {{ticket.slaPercent}}%
+            </span>
+          </div>
+          <div class="sla-bar">
+            <div class="sla-bar__fill"
+                 [ngClass]="getSlaClass(ticket.slaPercent)"
+                 [style.width.%]="ticket.slaPercent > 100 ? 100 : ticket.slaPercent">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="filteredTickets.length === 0">
+      <div class="empty-state__icon">
+        <i class="fas fa-ticket-alt"></i>
+      </div>
+      <h3>Aucun ticket trouvé</h3>
+      <p>Essayez d'ajuster vos filtres ou créez un nouveau ticket</p>
+      <button class="btn-new-ticket" (click)="openCreateModal()">
+        <i class="fas fa-plus"></i> Nouveau Ticket
+      </button>
+    </div>
+
+  </div><!-- end body -->
+
+  <!-- ── OPEN CHAT BUTTON ──────────────────────────── -->
+  <button class="open-chat-btn" (click)="toggleChat()">
+    <i class="fas fa-comments"></i>
+    Ouvrir le Chat
+  </button>
+
+  <!-- ── MODAL CRÉER TICKET ────────────────────────── -->
+  <div class="modal-overlay" *ngIf="showCreateModal" (click)="closeModal($event)">
+    <div class="modal">
+      <div class="modal__header">
+        <h2>Créer un Nouveau Ticket</h2>
+        <button class="modal__close" (click)="showCreateModal = false">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="form-group">
+          <label>Titre *</label>
+          <input type="text" class="form-control"
+                 placeholder="Brève description du problème"
+                 [(ngModel)]="newTicket.title"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Priorité *</label>
+            <select class="form-control" [(ngModel)]="newTicket.priority">
+              <option value="">Sélectionner la priorité</option>
+              <option value="High">Haute</option>
+              <option value="Medium">Moyenne</option>
+              <option value="Low">Faible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select class="form-control" [(ngModel)]="newTicket.category">
+              <option value="">Sélectionner la catégorie</option>
+              <option value="Technical">Technique</option>
+              <option value="Billing">Facturation</option>
+              <option value="Account">Compte</option>
+              <option value="Feature Request">Demande de fonctionnalité</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea class="form-control" rows="4"
+                    placeholder="Décrivez le problème en détail..."
+                    [(ngModel)]="newTicket.description"></textarea>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" (click)="showCreateModal = false">Annuler</button>
+        <button class="btn btn--primary" (click)="submitTicket()"
+                [disabled]="!newTicket.title || !newTicket.priority">
+          <i class="fas fa-paper-plane"></i>
+          Soumettre le Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

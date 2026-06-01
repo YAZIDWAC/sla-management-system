@@ -1,0 +1,241 @@
+<div class="my-tickets-page">
+
+  <!-- ── CONTENT ─────────────────────────────────────── -->
+  <div class="page-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header__left">
+        <h1 class="page-title">Mes Tickets</h1>
+        <p class="page-subtitle">
+          Tickets assignés à Sarah Chen ·
+          <strong>{{ filteredTickets.length }} au total</strong>
+        </p>
+      </div>
+      <div class="page-header__alerts">
+        <span class="alert-pill alert-pill--red">
+          <span class="alert-dot alert-dot--red"></span>
+          {{ breachedCount }} Dépassé
+        </span>
+        <span class="alert-pill alert-pill--orange">
+          <span class="alert-dot alert-dot--orange"></span>
+          {{ warningCount }} Avertissement
+        </span>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-bar__left">
+        <button class="filter-icon-btn">
+          <i class="fas fa-filter"></i>
+        </button>
+        <span class="filter-label">Filtrer par :</span>
+
+        <!-- Status -->
+        <div class="dropdown" [class.open]="openDropdown === 'status'">
+          <button class="dropdown__btn"
+                  (click)="toggleDropdown('status'); $event.stopPropagation()">
+            <span>{{ selectedStatus }}</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown__menu" (click)="$event.stopPropagation()">
+            <div class="dropdown__item"
+                 *ngFor="let s of statusOptions"
+                 [class.active]="selectedStatus === s"
+                 (click)="setStatus(s)">{{ s }}</div>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="dropdown" [class.open]="openDropdown === 'priority'">
+          <button class="dropdown__btn"
+                  (click)="toggleDropdown('priority'); $event.stopPropagation()">
+            <span>{{ selectedPriority }}</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown__menu" (click)="$event.stopPropagation()">
+            <div class="dropdown__item"
+                 *ngFor="let p of priorityOptions"
+                 [class.active]="selectedPriority === p"
+                 (click)="setPriority(p)">{{ p }}</div>
+          </div>
+        </div>
+
+        <!-- SLA Risk -->
+        <div class="dropdown" [class.open]="openDropdown === 'sla'">
+          <button class="dropdown__btn"
+                  (click)="toggleDropdown('sla'); $event.stopPropagation()">
+            <span>{{ selectedSla }}</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown__menu" (click)="$event.stopPropagation()">
+            <div class="dropdown__item"
+                 *ngFor="let s of slaOptions"
+                 [class.active]="selectedSla === s"
+                 (click)="setSla(s)">{{ s }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar__right">
+        <span class="results-label">{{ filteredTickets.length }} résultats</span>
+      </div>
+    </div>
+
+    <!-- Tickets List -->
+    <div class="tickets-list">
+
+      <div class="ticket-card"
+           *ngFor="let ticket of filteredTickets; let i = index"
+           [class.ticket-card--breached]="ticket.slaStatus === 'BREACHED'"
+           [class.ticket-card--warning]="ticket.slaStatus === 'WARNING'"
+           [class.ticket-card--safe]="ticket.slaStatus === 'SAFE'"
+           [style.animation-delay]="(i * 60) + 'ms'">
+
+        <!-- Card Top -->
+        <div class="ticket-card__top">
+
+          <!-- Avatar -->
+          <div class="ticket-card__avatar">
+            <img [src]="ticket.clientAvatar" [alt]="ticket.clientName"
+                 onerror="this.style.display='none';
+                          this.nextElementSibling.style.display='flex'"/>
+            <div class="avatar-fallback" style="display:none">
+              {{ getInitials(ticket.clientName) }}
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="ticket-card__info">
+
+            <!-- Meta badges -->
+            <div class="ticket-card__meta">
+              <span class="ticket-id">#{{ ticket.id }}</span>
+              <span class="badge"
+                    [ngClass]="getPriorityClass(ticket.priority)">
+                {{ getPriorityFr(ticket.priority) }}
+              </span>
+              <span class="badge"
+                    [ngClass]="getStatusClass(ticket.status)">
+                <i class="fas"
+                   [class.fa-circle]="ticket.status === 'Open'"
+                   [class.fa-spinner]="ticket.status === 'In Progress'"
+                   [class.fa-check-circle]="ticket.status === 'Resolved'">
+                </i>
+                {{ getStatusFr(ticket.status) }}
+              </span>
+              <span class="badge badge--breached"
+                    *ngIf="ticket.slaStatus === 'BREACHED'">
+                DÉPASSÉ
+              </span>
+              <span class="badge badge--warning"
+                    *ngIf="ticket.slaStatus === 'WARNING'">
+                AVERTISSEMENT
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="ticket-card__title">{{ ticket.title }}</h3>
+            <p class="ticket-card__client">{{ ticket.clientName }}</p>
+            <p class="ticket-card__desc">{{ ticket.description }}</p>
+
+            <!-- SLA Bar -->
+            <div class="sla-section">
+              <div class="sla-section__header">
+                <span class="sla-section__label">SLA</span>
+                <span class="sla-section__pct"
+                      [class.pct--danger]="ticket.slaPct >= 80"
+                      [class.pct--warning]="ticket.slaPct >= 50 && ticket.slaPct < 80"
+                      [class.pct--safe]="ticket.slaPct < 50">
+                  {{ ticket.slaPct }}%
+                </span>
+              </div>
+              <div class="sla-bar">
+                <div class="sla-bar__fill"
+                     [class.fill--danger]="ticket.slaPct >= 80"
+                     [class.fill--warning]="ticket.slaPct >= 50 && ticket.slaPct < 80"
+                     [class.fill--safe]="ticket.slaPct < 50"
+                     [style.width.%]="ticket.slaPct > 100 ? 100 : ticket.slaPct">
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="ticket-card__actions">
+              <button class="action-btn" (click)="viewDetails(ticket)">
+                <i class="fas fa-external-link-alt"></i>
+                Voir les détails
+              </button>
+              <button class="action-btn" (click)="replyToClient(ticket)">
+                <i class="fas fa-reply"></i>
+                Répondre au client
+              </button>
+              <button class="action-btn" (click)="escalate(ticket)">
+                <i class="fas fa-exclamation-circle"></i>
+                Escalader
+              </button>
+              <button class="action-btn" (click)="markResolved(ticket)">
+                <i class="fas fa-check-circle"></i>
+                Marquer résolu
+              </button>
+
+              <!-- Changer le statut -->
+              <div class="change-status-wrap">
+                <button class="change-status-btn"
+                        (click)="toggleStatusMenu(ticket.id, $event)">
+                  Changer le statut
+                  <i class="fas fa-chevron-down"
+                     [class.rotated]="openStatusMenu === ticket.id"></i>
+                </button>
+                <div class="status-menu"
+                     *ngIf="openStatusMenu === ticket.id">
+                  <div class="status-menu__item"
+                       (click)="changeStatus(ticket, 'Open')">
+                    <i class="fas fa-circle text-blue"></i> Ouvert
+                  </div>
+                  <div class="status-menu__item"
+                       (click)="changeStatus(ticket, 'In Progress')">
+                    <i class="fas fa-spinner text-orange"></i> En cours
+                  </div>
+                  <div class="status-menu__item"
+                       (click)="changeStatus(ticket, 'Resolved')">
+                    <i class="fas fa-check-circle text-green"></i> Résolu
+                  </div>
+                  <div class="status-menu__item"
+                       (click)="changeStatus(ticket, 'Closed')">
+                    <i class="fas fa-times-circle text-gray"></i> Fermé
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Due Date -->
+          <div class="ticket-card__due">
+            <span class="due-label">Échéance</span>
+            <span class="due-date">{{ ticket.dueDate | date:'MMM d, yyyy' }}</span>
+            <span class="due-overdue" *ngIf="ticket.slaStatus === 'BREACHED'">
+              <i class="fas fa-clock"></i>
+              {{ ticket.overdueTime }}
+            </span>
+          </div>
+
+        </div>
+
+      </div><!-- end ticket-card -->
+
+    </div><!-- end tickets-list -->
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="filteredTickets.length === 0">
+      <div class="empty-state__icon">
+        <i class="fas fa-ticket-alt"></i>
+      </div>
+      <h3>Aucun ticket trouvé</h3>
+      <p>Essayez d'ajuster vos filtres</p>
+    </div>
+
+  </div><!-- end page-content -->
+</div>
